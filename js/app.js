@@ -1,19 +1,17 @@
 // ============================================================
-// MRL Orçamentos — vitrine demonstrativa (dados fictícios)
-// Tudo fica no localStorage do visitante. Nenhum dado real,
-// nenhum servidor. A versão real usa Google Sheets + Apps
-// Script na conta do cliente (ver apps-script/Codigo.gs).
+// MRL Orçamentos — sistema real com acesso por senha.
+// Os dados ficam na planilha Google, acessada pela ponte em
+// Apps Script (ver apps-script/Codigo.gs). A demonstração
+// interativa fica no site portfólio MRL Marques.
 // ============================================================
 
-const CHAVE_STORAGE = 'mrlOrcamentosDemoV1';
 const WHATSAPP_MRL = '5512991421077';
 
 // URL do Apps Script publicado como app da web (termina em /exec).
-// TODO: preencher com a URL enviada após implantar o apps-script/Codigo.gs
-// na planilha. Enquanto estiver vazia, só o modo demonstração fica disponível.
+// Se estiver vazia, a tela de acesso avisa que a planilha ainda
+// não foi configurada e não libera a entrada.
 const URL_PLANILHA = 'https://script.google.com/macros/s/AKfycbzVC1x3LI9b3rBN0nZKkaNtT-kte2JTV9fFgHEyRwmeNkWKhD8sbAecNGbBgdi76boDgg/exec';
 
-let modo = 'demo';        // 'demo' (localStorage) | 'real' (planilha Google)
 let senhaAtual = '';      // só em memória, nunca gravada no navegador
 
 const STATUS = [
@@ -34,10 +32,6 @@ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({
 const moeda = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const soDigitos = (t) => String(t || '').replace(/\D/g, '');
 const hojeISO = () => new Date().toISOString().slice(0, 10);
-function diasAtras(n) {
-  const d = new Date(); d.setDate(d.getDate() - n);
-  return d.toISOString().slice(0, 10);
-}
 function diasFrente(n) {
   const d = new Date(); d.setDate(d.getDate() + n);
   return d.toISOString().slice(0, 10);
@@ -62,127 +56,19 @@ function toast(msg) {
   toast._t = setTimeout(() => el.classList.remove('mostrar'), 3200);
 }
 
-// ---------- dados fictícios (seed) ----------
-function seed() {
-  const servicos = [
-    { id: 'srv-1', nome: 'Sistema de agendamento', descricao: 'Página de agendamento online com painel da equipe e confirmação pelo WhatsApp.', preco: 1497 },
-    { id: 'srv-2', nome: 'Sistema de gerenciamento', descricao: 'Clientes, pedidos, estoque e relatórios de vendas em um só lugar.', preco: 2497 },
-    { id: 'srv-3', nome: 'Catálogo online', descricao: 'Vitrine de produtos com pedidos direto no WhatsApp da loja.', preco: 997 },
-    { id: 'srv-4', nome: 'Automação de planilhas', descricao: 'Planilhas Google trabalhando sozinhas: relatórios, avisos e organização automática.', preco: 797 },
-    { id: 'srv-5', nome: 'Automação com n8n', descricao: 'Integração entre sistemas e mensagens automáticas para o seu negócio.', preco: 1197 },
-    { id: 'srv-6', nome: 'Aplicativo PWA', descricao: 'App instalável no celular, sem loja de aplicativos, com a identidade da sua marca.', preco: 1797 },
-    { id: 'srv-7', nome: 'Suporte mensal', descricao: 'Suporte e pequenas melhorias todo mês, sem preocupação.', preco: 99 },
-    { id: 'srv-8', nome: 'Personalização adicional', descricao: 'Ajustes e funcionalidades sob medida para a sua operação.', preco: 497 }
-  ];
-  const clientes = [
-    { id: 'cli-1', nome: 'Mariana Costa (exemplo)', empresa: 'Studio Bella Hair', whatsapp: '(12) 98888-1001', email: 'contato@studiobella.example', cidade: 'São José dos Campos' },
-    { id: 'cli-2', nome: 'Roberto Almeida (exemplo)', empresa: 'Oficina do Roberto', whatsapp: '(12) 98888-1002', email: 'roberto@oficina.example', cidade: 'Taubaté' },
-    { id: 'cli-3', nome: 'Fernanda Lima (exemplo)', empresa: 'Pet Shop AuAu', whatsapp: '(12) 98888-1003', email: 'fernanda@petauau.example', cidade: 'Jacareí' },
-    { id: 'cli-4', nome: 'Carlos Mendes (exemplo)', empresa: 'Loja Mendes Variedades', whatsapp: '(12) 98888-1004', email: 'carlos@mendes.example', cidade: 'São José dos Campos' },
-    { id: 'cli-5', nome: 'Juliana Prado (exemplo)', empresa: 'Clínica Prado', whatsapp: '(12) 98888-1005', email: 'juliana@clinicaprado.example', cidade: 'Caçapava' },
-    { id: 'cli-6', nome: 'Diego Santos (exemplo)', empresa: 'DS Barbearia', whatsapp: '(12) 98888-1006', email: 'diego@dsbarbearia.example', cidade: 'Pindamonhangaba' }
-  ];
-  const item = (descricao, detalhes, quantidade, valorUnitario) => ({ descricao, detalhes, quantidade, valorUnitario });
-  const hist = (...eventos) => eventos.map(([dias, evento, detalhes]) => ({
-    data: diasAtras(dias), evento, detalhes: detalhes || ''
-  }));
-  const orcamentos = [
-    {
-      id: 'orc-1', numero: 'ORC-2026-001', clienteId: 'cli-1', titulo: 'Sistema de agendamento do salão',
-      status: 'Aprovado', criadoEm: diasAtras(12), validade: diasFrente(3), prazo: '10 dias úteis',
-      itens: [item('Sistema de agendamento', 'Página da cliente + painel da equipe', 1, 1497), item('Suporte mensal', 'Primeiros 3 meses', 3, 99)],
-      descontoTipo: '%', descontoValor: 10, entrada: 800, pagamento: 'Pix', parcelas: 2,
-      observacoes: 'Entrada na aprovação e saldo na entrega.', inclusos: 'Treinamento da equipe e ajustes de layout.', naoInclusos: 'Domínio personalizado.',
-      token: gerarToken(), historico: hist([12, 'Criado'], [12, 'Enviado pelo WhatsApp (PDF)'], [11, 'Visualizado pelo cliente'], [10, 'Aprovado pelo cliente'])
-    },
-    {
-      id: 'orc-2', numero: 'ORC-2026-002', clienteId: 'cli-2', titulo: 'Ordens de serviço da oficina',
-      status: 'Enviado', criadoEm: diasAtras(2), validade: diasFrente(8), prazo: '15 dias úteis',
-      itens: [item('Sistema de gerenciamento', 'Clientes, veículos e ordens de serviço', 1, 2497), item('Personalização adicional', 'Ordens de serviço digitais', 1, 497)],
-      descontoTipo: 'R$', descontoValor: 0, entrada: 1497, pagamento: 'Pix + cartão', parcelas: 3,
-      observacoes: '', inclusos: 'Cadastro inicial de clientes.', naoInclusos: 'Emissão de nota fiscal.',
-      token: gerarToken(), historico: hist([2, 'Criado'], [2, 'Enviado pelo WhatsApp (PDF)'])
-    },
-    {
-      id: 'orc-3', numero: 'ORC-2026-003', clienteId: 'cli-3', titulo: 'Agendamento de banho e tosa',
-      status: 'Visualizado', criadoEm: diasAtras(4), validade: diasFrente(6), prazo: '7 dias úteis',
-      itens: [item('Sistema de agendamento', 'Banho, tosa e lembrete pelo WhatsApp', 1, 1297)],
-      descontoTipo: '%', descontoValor: 0, entrada: 648.5, pagamento: 'Pix', parcelas: 2,
-      observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([4, 'Criado'], [4, 'Enviado pelo WhatsApp (PDF)'], [3, 'Visualizado pelo cliente'])
-    },
-    {
-      id: 'orc-4', numero: 'ORC-2026-004', clienteId: 'cli-4', titulo: 'Catálogo online da loja',
-      status: 'Ajuste solicitado', criadoEm: diasAtras(6), validade: diasFrente(4), prazo: '10 dias úteis',
-      itens: [item('Catálogo online', 'Produtos com pedido no WhatsApp', 1, 997), item('Automação de planilhas', 'Controle de estoque na planilha', 1, 797)],
-      descontoTipo: 'R$', descontoValor: 194, entrada: 800, pagamento: 'Cartão de crédito', parcelas: 4,
-      observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([6, 'Criado'], [6, 'Enviado pelo WhatsApp (PDF)'], [5, 'Visualizado pelo cliente'], [5, 'Ajuste solicitado', 'Cliente pediu para incluir entrega programada.'])
-    },
-    {
-      id: 'orc-5', numero: 'ORC-2026-005', clienteId: 'cli-5', titulo: 'Automação de lembretes da clínica',
-      status: 'Rascunho', criadoEm: diasAtras(1), validade: diasFrente(14), prazo: '5 dias úteis',
-      itens: [item('Automação com n8n', 'Lembrete de consulta no WhatsApp', 1, 1197)],
-      descontoTipo: '%', descontoValor: 0, entrada: 0, pagamento: 'Pix', parcelas: 1,
-      observacoes: 'Confirmar volume de mensagens antes de enviar.', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([1, 'Criado'])
-    },
-    {
-      id: 'orc-6', numero: 'ORC-2026-006', clienteId: 'cli-6', titulo: 'App de agendamento da barbearia',
-      status: 'Aprovado', criadoEm: diasAtras(20), validade: diasAtras(5), prazo: '12 dias úteis',
-      itens: [item('Aplicativo PWA', 'Agendamento por barbeiro', 1, 1797)],
-      descontoTipo: '%', descontoValor: 5, entrada: 853.58, pagamento: 'Pix', parcelas: 2,
-      observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([20, 'Criado'], [20, 'Enviado pelo WhatsApp (PDF)'], [19, 'Aprovado pelo cliente'])
-    },
-    {
-      id: 'orc-7', numero: 'ORC-2026-007', clienteId: 'cli-2', titulo: 'Relatório automático semanal',
-      status: 'Recusado', criadoEm: diasAtras(25), validade: diasAtras(10), prazo: '3 dias úteis',
-      itens: [item('Automação de planilhas', 'Resumo da semana por e-mail', 1, 797)],
-      descontoTipo: '%', descontoValor: 0, entrada: 0, pagamento: 'Pix', parcelas: 1,
-      observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([25, 'Criado'], [25, 'Enviado pelo WhatsApp (PDF)'], [23, 'Recusado pelo cliente', 'Vai deixar para o próximo trimestre.'])
-    },
-    {
-      id: 'orc-8', numero: 'ORC-2026-008', clienteId: 'cli-3', titulo: 'Loja de rações com pedidos online',
-      status: 'Vencido', criadoEm: diasAtras(40), validade: diasAtras(25), prazo: '10 dias úteis',
-      itens: [item('Catálogo online', 'Rações e acessórios', 1, 997)],
-      descontoTipo: '%', descontoValor: 0, entrada: 498.5, pagamento: 'Pix', parcelas: 2,
-      observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([40, 'Criado'], [40, 'Enviado pelo WhatsApp (PDF)'], [25, 'Vencido sem resposta'])
-    },
-    {
-      id: 'orc-9', numero: 'ORC-2026-009', clienteId: 'cli-1', titulo: 'Página de promoções do salão',
-      status: 'Cancelado', criadoEm: diasAtras(30), validade: diasAtras(15), prazo: '5 dias úteis',
-      itens: [item('Personalização adicional', 'Página de promoções sazonais', 1, 497)],
-      descontoTipo: '%', descontoValor: 0, entrada: 0, pagamento: 'Pix', parcelas: 1,
-      observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([30, 'Criado'], [28, 'Cancelado', 'Cliente adiou a campanha.'])
-    }
-  ];
-  return { clientes, servicos, orcamentos, seq: 10 };
-}
-
 // ---------- estado ----------
-let estado;
-try {
-  estado = JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || seed();
-} catch (e) {
-  estado = seed();
-}
-function salvar() {
-  if (modo !== 'demo') return; // modo real grava na planilha via sincronizar()
-  try { localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado)); } catch (e) { /* sem storage */ }
-}
+// Começa vazio: os dados só entram depois da senha conferir na planilha
+// (ou, na página pública por token, com o orçamento daquele cliente).
+let estado = { clientes: [], servicos: [], orcamentos: [], seq: 1 };
 
-// ---------- ponte com a planilha (modo real) ----------
+// ---------- ponte com a planilha ----------
 async function apiGet(params) {
   const url = `${URL_PLANILHA}?${new URLSearchParams(params)}`;
   const resp = await fetch(url);
   return resp.json();
 }
 async function sincronizar(acao, dados) {
-  if (modo !== 'real' || !URL_PLANILHA) return;
+  if (!URL_PLANILHA) return;
   try {
     const resp = await fetch(URL_PLANILHA, {
       method: 'POST',
@@ -198,14 +84,12 @@ async function sincronizar(acao, dados) {
 function mudarStatus(orc, status, evento, detalhes) {
   orc.status = status;
   registrar(orc, evento, detalhes);
-  salvar();
   sincronizar('atualizarStatus', { id: orc.id, status, evento, detalhes: detalhes || '' });
 }
 function gerarToken() {
   const parte = () => Math.random().toString(36).slice(2, 10);
   return parte() + parte() + parte();
 }
-salvar();
 
 let tela = 'acesso';           // painel | orcamentos | formulario | previa | cliente | clientes | catalogo
 let orcamentoAtualId = null;   // orçamento aberto na prévia / visão do cliente
@@ -314,12 +198,12 @@ function ligarAcoesOrcamento() {
       copia.token = gerarToken();
       copia.historico = [{ data: hojeISO(), evento: 'Criado', detalhes: `Duplicado de ${orc.numero}.` }];
       estado.orcamentos.unshift(copia);
-      salvar(); sincronizar('salvarOrcamento', { orcamento: copia, cliente: clienteDe(copia) }); toast(`Orçamento duplicado como ${copia.numero}.`); renderizar();
+      sincronizar('salvarOrcamento', { orcamento: copia, cliente: clienteDe(copia) }); toast(`Orçamento duplicado como ${copia.numero}.`); renderizar();
     }
     if (acao === 'excluir') {
       if (confirm(`Excluir o orçamento ${orc.numero} de ${clienteDe(orc).nome}?`)) {
         estado.orcamentos = estado.orcamentos.filter((o) => o.id !== orc.id);
-        salvar(); sincronizar('excluirOrcamento', { id: orc.id }); toast('Orçamento excluído.'); tela = 'orcamentos'; renderizar();
+        sincronizar('excluirOrcamento', { id: orc.id }); toast('Orçamento excluído.'); tela = 'orcamentos'; renderizar();
       }
     }
   }));
@@ -345,9 +229,9 @@ function telaPainel() {
 
   $('#conteudo').innerHTML = `
     <h2 class="titulo-secao">Painel de <b>orçamentos</b></h2>
-    <p class="subtitulo">Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp. Esta é uma demonstração com dados fictícios — pode testar à vontade.</p>
+    <p class="subtitulo">Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp.</p>
     <div class="grade-indicadores">
-      <div class="indicador"><div class="rotulo">Orçamentos no mês</div><div class="valor">${doMes.length}</div><div class="detalhe">${estado.orcamentos.length} no total da demonstração</div></div>
+      <div class="indicador"><div class="rotulo">Orçamentos no mês</div><div class="valor">${doMes.length}</div><div class="detalhe">${estado.orcamentos.length} no total</div></div>
       <div class="indicador"><div class="rotulo">Valor orçado no mês</div><div class="valor">${moeda(valorOrcado)}</div><div class="detalhe">soma dos orçamentos do mês</div></div>
       <div class="indicador"><div class="rotulo">Valor aprovado</div><div class="valor">${moeda(valorAprovado)}</div><div class="detalhe">${aprovados.length} orçamento(s) aprovado(s)</div></div>
       <div class="indicador"><div class="rotulo">Taxa de aprovação</div><div class="valor">${taxa}%</div><div class="detalhe">aprovados x recusados</div></div>
@@ -360,15 +244,8 @@ function telaPainel() {
     <div class="bloco">
       <h3>🕘 Últimos <b>orçamentos</b></h3>
       ${ultimos.map((o) => cartaoOrcamento(o, true)).join('')}
-    </div>
-    ${modo === 'demo' ? '<button class="btn btn-grande" id="btn-restaurar">↺ Restaurar demonstração</button>' : ''}`;
+    </div>`;
   ligarAcoesOrcamento();
-  const btnRestaurar = $('#btn-restaurar');
-  if (btnRestaurar) btnRestaurar.addEventListener('click', () => {
-    if (confirm('Restaurar a demonstração para os dados fictícios originais?')) {
-      estado = seed(); salvar(); tela = 'painel'; renderizar(); toast('Demonstração restaurada.');
-    }
-  });
 }
 
 // ---------- lista de orçamentos ----------
@@ -608,7 +485,6 @@ function telaFormulario() {
       orcamentoAtualId = orc.id;
       toast(`Orçamento ${orc.numero} criado.`);
     }
-    salvar();
     sincronizar('salvarOrcamento', { orcamento: estado.orcamentos.find((o) => o.id === orcamentoAtualId), cliente: cli });
     tela = 'previa';
     renderizar();
@@ -625,7 +501,7 @@ function htmlPrevia(orc) {
     <div class="cab">
       <div>
         <div class="marca">MRL <b>Marques</b></div>
-        <div>Sistemas e automações para pequenos negócios</div>
+        <div>Sistemas sob medida para a sua empresa</div>
         <div>WhatsApp (12) 99142-1077</div>
       </div>
       <div style="text-align:right">
@@ -859,7 +735,7 @@ function gerarPDFOrcamento(orc) {
     texto('MRL', MARGEM, topoLogo - 7, { tamanho: 15, negrito: true, cor: BRANCO, alinhamento: 'center', largura: 52 });
     texto('MRL Marques', MARGEM + 64, topoLogo - 1, { tamanho: continuacao ? 17 : 21, negrito: true, cor: BRANCO });
     if (!continuacao) {
-      texto('Sistemas e automações para pequenos negócios', MARGEM + 64, topoLogo - 29, { tamanho: 10.5, cor: [0.86, 0.84, 0.78] });
+      texto('Sistemas sob medida para a sua empresa', MARGEM + 64, topoLogo - 29, { tamanho: 10.5, cor: [0.86, 0.84, 0.78] });
     }
     texto('WhatsApp (12) 99142-1077', LARGURA - MARGEM - 190, topoLogo - 3, {
       tamanho: 11, negrito: true, cor: AMARELO, alinhamento: 'right', largura: 190
@@ -1058,7 +934,6 @@ function concluirEnvioPDF(orc) {
     mudarStatus(orc, 'Enviado', 'Enviado pelo WhatsApp (PDF)');
   } else {
     registrar(orc, 'Enviado pelo WhatsApp (PDF)');
-    salvar();
     sincronizar('salvarOrcamento', { orcamento: orc, cliente: clienteDe(orc) });
   }
   renderizar();
@@ -1171,7 +1046,7 @@ function imprimir(orc) {
 function telaClientes() {
   $('#conteudo').innerHTML = `
     <h2 class="titulo-secao">Meus <b>clientes</b></h2>
-    <p class="subtitulo">Histórico e totais de cada cliente da demonstração.</p>
+    <p class="subtitulo">Histórico e totais de cada cliente.</p>
     ${estado.clientes.map((cli) => {
       const orcs = estado.orcamentos.filter((o) => o.clienteId === cli.id);
       const totalOrcado = orcs.reduce((s, o) => s + calcular(o).total, 0);
@@ -1238,12 +1113,12 @@ function telaCatalogo() {
       preco: Number($('#s-preco').value || 0)
     };
     estado.servicos.push(novoServico);
-    salvar(); sincronizar('salvarServico', { servico: novoServico }); toast('Serviço adicionado ao catálogo.'); renderizar();
+    sincronizar('salvarServico', { servico: novoServico }); toast('Serviço adicionado ao catálogo.'); renderizar();
   });
 }
 
 
-// ---------- tela de acesso: demonstração ou modo real ----------
+// ---------- tela de acesso (somente senha) ----------
 function telaAcesso() {
   $('#abas').innerHTML = '';
   $('#nav-inferior').innerHTML = '';
@@ -1261,32 +1136,19 @@ function telaAcesso() {
       </div>
       <div class="acesso-cartoes">
       <div class="bloco">
-        <h3>👀 Ver <b>demonstração</b></h3>
-        <p class="subtitulo">Entre sem senha e teste tudo com dados fictícios. Nada é enviado para servidor e a demonstração nunca toca na planilha real.</p>
-        <button class="btn btn-primario btn-grande" id="btn-demo">Ver demonstração</button>
-      </div>
-      <div class="bloco">
-        <h3>🔒 Acesso <b>real</b></h3>
+        <h3>🔒 Acesso ao <b>sistema</b></h3>
         ${URL_PLANILHA ? `
-          <p class="subtitulo">Entre com a senha para trabalhar com os dados reais guardados na planilha Google.</p>
+          <p class="subtitulo">Entre com a senha para trabalhar com os dados guardados na planilha Google.</p>
           <form id="form-login">
             <div class="campo"><label>Senha de acesso</label>
               <input id="login-senha" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
             <button class="btn btn-grande" type="submit" id="btn-login">Entrar</button>
           </form>`
-        : `<p class="subtitulo">O modo real ainda não foi ligado nesta vitrine. Para ativar: implante o <b>apps-script/Codigo.gs</b> na planilha Google e configure a URL <b>/exec</b> em <b>URL_PLANILHA</b>, no topo do <b>js/app.js</b>. O passo a passo está no README do projeto.</p>
+        : `<p class="subtitulo">A planilha ainda não foi ligada a este sistema. Para ativar: implante o <b>apps-script/Codigo.gs</b> na planilha Google e configure a URL <b>/exec</b> em <b>URL_PLANILHA</b>, no topo do <b>js/app.js</b>. O passo a passo está no README do projeto.</p>
           <button class="btn btn-grande" disabled style="opacity:.5">Entrar (aguardando configuração)</button>`}
       </div>
       </div>
     </div>`;
-  $('#btn-demo').addEventListener('click', () => {
-    modo = 'demo';
-    try { estado = JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || seed(); } catch (e) { estado = seed(); }
-    salvar();
-    tela = 'painel';
-    renderizar();
-    toast('Modo demonstração: dados fictícios, pode testar à vontade.');
-  });
   const form = $('#form-login');
   if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1302,11 +1164,10 @@ function telaAcesso() {
         btn.disabled = false; btn.textContent = 'Entrar';
         return;
       }
-      modo = 'real';
       senhaAtual = senha;
       estado = {
         clientes: r.clientes || [],
-        servicos: (r.servicos && r.servicos.length) ? r.servicos : seed().servicos,
+        servicos: r.servicos || [],
         orcamentos: r.orcamentos || [],
         seq: r.seq || ((r.orcamentos || []).length + 1)
       };

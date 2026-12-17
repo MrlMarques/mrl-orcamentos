@@ -11,8 +11,9 @@
 
 > Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp.
 
-🔗 **Demonstração:** https://mrlmarques.github.io/mrl-orcamentos/
-*(o link entra no ar assim que o GitHub Pages for ativado neste repositório)*
+🔗 **Sistema (acesso com senha):** https://mrlmarques.github.io/mrl-orcamentos/
+
+👀 **Demonstração interativa:** fica no [site portfólio MRL Marques](https://muse.ai/s/portfolio-mrl-marques-jf77wrxrxukx0xh/FIQFmZncf2d3_WGMWNo-LaRCO5wogWYDCf56v2EsYZ0), com dados fictícios para testar sem senha. Este repositório é o sistema real, usado no dia a dia.
 
 ## Visão geral
 
@@ -20,16 +21,13 @@ O **MRL Orçamentos** é a ferramenta comercial da **MRL Marques** para montar p
 
 Serve para a própria MRL Marques e pode ser adaptado para oficinas, salões, pet shops, lojas, gráficas, marcenarias e prestadores de serviço em geral.
 
-## Dois modos de uso
+## Acesso e demonstração
 
-| | Demonstração pública | Modo real |
-|---|---|---|
-| Acesso | Sem senha, botão **Ver demonstração** | Tela de senha |
-| Dados | Fictícios, isolados no navegador do visitante (`localStorage`) | Reais, guardados na planilha Google |
-| Para quem | Mostrar o produto no portfólio | Trabalhar no dia a dia |
-| Toca na planilha? | **Nunca** | Sim, lê e grava via Apps Script |
+Este projeto é o **sistema real**: quem abre o link cai na tela de senha e só entra com a senha guardada nas propriedades do Apps Script. Os dados ficam na planilha Google e são lidos e gravados pela ponte em Apps Script.
 
-Enquanto a URL da planilha não for configurada, a tela inicial mostra apenas a demonstração e avisa que o modo real aguarda configuração.
+A **demonstração interativa**, com dados fictícios e sem senha, fica no [site portfólio MRL Marques](https://muse.ai/s/portfolio-mrl-marques-jf77wrxrxukx0xh/FIQFmZncf2d3_WGMWNo-LaRCO5wogWYDCf56v2EsYZ0) — é lá que o visitante testa o produto. Nada da demonstração toca nesta planilha.
+
+Enquanto a URL da planilha não for configurada, a tela de acesso avisa que a planilha ainda não foi ligada e não libera a entrada.
 
 ## Funcionalidades
 
@@ -49,14 +47,14 @@ Enquanto a URL da planilha não for configurada, a tela inicial mostra apenas a 
 
 ## Como funciona o fluxo
 
-1. Você entra com a senha (ou na demonstração, sem senha).
+1. Você entra com a senha de acesso.
 2. Escolhe um cliente ou cadastra um novo.
 3. Monta o orçamento com itens do catálogo ou manuais.
 4. Informa desconto, entrada, pagamento, prazo e validade — os totais calculam sozinhos.
 5. Confere a prévia profissional.
 6. Toca em **Enviar PDF pelo WhatsApp**: o sistema gera o PDF do orçamento, sem link de aprovação.
 7. No celular, escolha o **WhatsApp** na folha de compartilhamento e o contato do cliente; o PDF vai anexado com uma mensagem curta. Se o compartilhamento não estiver disponível, o PDF é baixado e a conversa abre para você anexar o arquivo.
-8. Ao concluir o compartilhamento (ou o fallback de download + conversa), o orçamento é marcado como **Enviado** e o histórico registra **“Enviado pelo WhatsApp (PDF)”** — na demonstração e no modo real. Cancelar a folha de compartilhamento não marca como enviado.
+8. Ao concluir o compartilhamento (ou o fallback de download + conversa), o orçamento é marcado como **Enviado** e o histórico registra **“Enviado pelo WhatsApp (PDF)”**. Cancelar a folha de compartilhamento não marca como enviado.
 
 > No WhatsApp comum, quem confirma o envio é você: o sistema entrega o PDF pronto para compartilhar ou anexar. Envio totalmente automático exigiria a API oficial paga do WhatsApp.
 
@@ -87,7 +85,7 @@ Para um cliente pagante, a planilha e o Apps Script ficam **na conta Google do p
 | `ItensOrcamento` | Itens de cada orçamento, com quantidade e valores |
 | `Historico` | Cada evento: criado, enviado pelo WhatsApp (PDF), editado e mudanças de status |
 
-## Como ativar o modo real (passo a passo)
+## Como ligar a planilha (passo a passo)
 
 1. Crie uma planilha Google nova, por exemplo **“MRL Marques — Banco de Dados de Orçamentos”**.
 2. Na planilha, abra **Extensões → Apps Script**, apague o conteúdo e cole o arquivo [`apps-script/Codigo.gs`](apps-script/Codigo.gs) inteiro. Salve.
@@ -95,7 +93,7 @@ Para um cliente pagante, a planilha e o Apps Script ficam **na conta Google do p
 4. Em **Configurações do projeto → Propriedades do script**, crie a propriedade **`SENHA_ORCAMENTOS`** com a senha de acesso ao painel.
 5. Clique em **Implantar → Nova implantação → App da web**, com **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**.
 6. Copie a URL terminada em **`/exec`** e configure em **`URL_PLANILHA`**, no topo do [`js/app.js`](js/app.js).
-7. Publique a alteração. A tela inicial passa a oferecer a entrada com senha, e tudo o que for cadastrado fica guardado na planilha.
+7. Publique a alteração. A tela de acesso passa a aceitar a senha, e tudo o que for cadastrado fica guardado na planilha.
 
 **Atualizações futuras do Apps Script:** cole o código novo, salve e implante como **nova versão da implantação existente** — a URL `/exec` continua a mesma. Só rode `prepararPlanilha()` de novo se surgirem abas ou colunas novas.
 
@@ -110,7 +108,7 @@ mrl-orcamentos/
 ├── sw.js               # cache para abrir rápido e funcionar offline
 ├── icon.svg            # ícone MRL Marques
 └── apps-script/
-    └── Codigo.gs       # ponte com a planilha Google (modo real)
+    └── Codigo.gs       # ponte com a planilha Google
 ```
 
 ## Tecnologias
@@ -130,6 +128,6 @@ mrl-orcamentos/
 
 ## Autor
 
-Projeto desenvolvido por **Murilo Marques (MRL Marques)** — sistemas e automações para pequenos negócios: agendamento, gerenciamento, catálogos e orçamentos.
+Projeto desenvolvido por **Murilo Marques (MRL Marques)** — sistemas sob medida para a sua empresa: agendamento, gerenciamento, catálogos e orçamentos.
 
 📱 WhatsApp: **(12) 99142-1077**

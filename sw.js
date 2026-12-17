@@ -1,7 +1,7 @@
-// MRL Orçamentos — service worker da vitrine (cache versionado).
+// MRL Orçamentos — service worker do sistema (cache versionado).
 // Ao publicar uma versão nova, suba o número do cache e o ?v= do app.js no index.html.
-const CACHE_NAME = 'mrl-orcamentos-v9';
-const ARQUIVOS = ['./', 'index.html', 'js/app.js?v=9', 'manifest.json', 'icon.svg',
+const CACHE_NAME = 'mrl-orcamentos-v10';
+const ARQUIVOS = ['./', 'index.html', 'js/app.js?v=10', 'manifest.json', 'icon.svg',
   'assets/entrada-hexagonal.webp', 'assets/entrada-hexagonal.jpg',
   'assets/logo-circular-sem-fundo.webp', 'assets/logo-circular-sem-fundo.png',
   'assets/icon-192.png', 'assets/icon-512.png'];
