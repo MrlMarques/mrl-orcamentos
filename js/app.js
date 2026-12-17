@@ -93,15 +93,15 @@ function seed() {
       itens: [item('Sistema de agendamento', 'Página da cliente + painel da equipe', 1, 1497), item('Suporte mensal', 'Primeiros 3 meses', 3, 99)],
       descontoTipo: '%', descontoValor: 10, entrada: 800, pagamento: 'Pix', parcelas: 2,
       observacoes: 'Entrada na aprovação e saldo na entrega.', inclusos: 'Treinamento da equipe e ajustes de layout.', naoInclusos: 'Domínio personalizado.',
-      token: gerarToken(), historico: hist([12, 'Criado'], [12, 'Enviado pelo WhatsApp'], [11, 'Visualizado pelo cliente'], [10, 'Aprovado pelo cliente'])
+      token: gerarToken(), historico: hist([12, 'Criado'], [12, 'Enviado pelo WhatsApp (PDF)'], [11, 'Visualizado pelo cliente'], [10, 'Aprovado pelo cliente'])
     },
     {
       id: 'orc-2', numero: 'ORC-2026-002', clienteId: 'cli-2', titulo: 'Ordens de serviço da oficina',
       status: 'Enviado', criadoEm: diasAtras(2), validade: diasFrente(8), prazo: '15 dias úteis',
-      itens: [item('Sistema de gerenciamento', 'Clientes, veículos e ordens de serviço', 1, 2497), item('Personalização adicional', 'Aprovação de orçamento por link', 1, 497)],
+      itens: [item('Sistema de gerenciamento', 'Clientes, veículos e ordens de serviço', 1, 2497), item('Personalização adicional', 'Ordens de serviço digitais', 1, 497)],
       descontoTipo: 'R$', descontoValor: 0, entrada: 1497, pagamento: 'Pix + cartão', parcelas: 3,
       observacoes: '', inclusos: 'Cadastro inicial de clientes.', naoInclusos: 'Emissão de nota fiscal.',
-      token: gerarToken(), historico: hist([2, 'Criado'], [2, 'Enviado pelo WhatsApp'])
+      token: gerarToken(), historico: hist([2, 'Criado'], [2, 'Enviado pelo WhatsApp (PDF)'])
     },
     {
       id: 'orc-3', numero: 'ORC-2026-003', clienteId: 'cli-3', titulo: 'Agendamento de banho e tosa',
@@ -109,7 +109,7 @@ function seed() {
       itens: [item('Sistema de agendamento', 'Banho, tosa e lembrete pelo WhatsApp', 1, 1297)],
       descontoTipo: '%', descontoValor: 0, entrada: 648.5, pagamento: 'Pix', parcelas: 2,
       observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([4, 'Criado'], [4, 'Enviado pelo WhatsApp'], [3, 'Visualizado pelo cliente'])
+      token: gerarToken(), historico: hist([4, 'Criado'], [4, 'Enviado pelo WhatsApp (PDF)'], [3, 'Visualizado pelo cliente'])
     },
     {
       id: 'orc-4', numero: 'ORC-2026-004', clienteId: 'cli-4', titulo: 'Catálogo online da loja',
@@ -117,7 +117,7 @@ function seed() {
       itens: [item('Catálogo online', 'Produtos com pedido no WhatsApp', 1, 997), item('Automação de planilhas', 'Controle de estoque na planilha', 1, 797)],
       descontoTipo: 'R$', descontoValor: 194, entrada: 800, pagamento: 'Cartão de crédito', parcelas: 4,
       observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([6, 'Criado'], [6, 'Enviado pelo WhatsApp'], [5, 'Visualizado pelo cliente'], [5, 'Ajuste solicitado', 'Cliente pediu para incluir entrega programada.'])
+      token: gerarToken(), historico: hist([6, 'Criado'], [6, 'Enviado pelo WhatsApp (PDF)'], [5, 'Visualizado pelo cliente'], [5, 'Ajuste solicitado', 'Cliente pediu para incluir entrega programada.'])
     },
     {
       id: 'orc-5', numero: 'ORC-2026-005', clienteId: 'cli-5', titulo: 'Automação de lembretes da clínica',
@@ -133,7 +133,7 @@ function seed() {
       itens: [item('Aplicativo PWA', 'Agendamento por barbeiro', 1, 1797)],
       descontoTipo: '%', descontoValor: 5, entrada: 853.58, pagamento: 'Pix', parcelas: 2,
       observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([20, 'Criado'], [20, 'Enviado pelo WhatsApp'], [19, 'Aprovado pelo cliente'])
+      token: gerarToken(), historico: hist([20, 'Criado'], [20, 'Enviado pelo WhatsApp (PDF)'], [19, 'Aprovado pelo cliente'])
     },
     {
       id: 'orc-7', numero: 'ORC-2026-007', clienteId: 'cli-2', titulo: 'Relatório automático semanal',
@@ -141,7 +141,7 @@ function seed() {
       itens: [item('Automação de planilhas', 'Resumo da semana por e-mail', 1, 797)],
       descontoTipo: '%', descontoValor: 0, entrada: 0, pagamento: 'Pix', parcelas: 1,
       observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([25, 'Criado'], [25, 'Enviado pelo WhatsApp'], [23, 'Recusado pelo cliente', 'Vai deixar para o próximo trimestre.'])
+      token: gerarToken(), historico: hist([25, 'Criado'], [25, 'Enviado pelo WhatsApp (PDF)'], [23, 'Recusado pelo cliente', 'Vai deixar para o próximo trimestre.'])
     },
     {
       id: 'orc-8', numero: 'ORC-2026-008', clienteId: 'cli-3', titulo: 'Loja de rações com pedidos online',
@@ -149,7 +149,7 @@ function seed() {
       itens: [item('Catálogo online', 'Rações e acessórios', 1, 997)],
       descontoTipo: '%', descontoValor: 0, entrada: 498.5, pagamento: 'Pix', parcelas: 2,
       observacoes: '', inclusos: '', naoInclusos: '',
-      token: gerarToken(), historico: hist([40, 'Criado'], [40, 'Enviado pelo WhatsApp'], [25, 'Vencido sem resposta'])
+      token: gerarToken(), historico: hist([40, 'Criado'], [40, 'Enviado pelo WhatsApp (PDF)'], [25, 'Vencido sem resposta'])
     },
     {
       id: 'orc-9', numero: 'ORC-2026-009', clienteId: 'cli-1', titulo: 'Página de promoções do salão',
@@ -286,7 +286,7 @@ function cartaoOrcamento(orc, comAcoes) {
     ${comAcoes ? `<div class="acoes">
       <button class="btn btn-primario" data-acao="previa" data-id="${orc.id}">Abrir</button>
       <button class="btn" data-acao="editar" data-id="${orc.id}">Editar</button>
-      <button class="btn btn-whats" data-acao="whats" data-id="${orc.id}">Enviar pelo WhatsApp</button>
+      <button class="btn btn-whats" data-acao="whats" data-id="${orc.id}">Enviar PDF pelo WhatsApp</button>
       <button class="btn" data-acao="cliente" data-id="${orc.id}">Ver como o cliente</button>
       <button class="btn" data-acao="duplicar" data-id="${orc.id}">Duplicar</button>
       <button class="btn" data-acao="imprimir" data-id="${orc.id}">Imprimir / PDF</button>
@@ -302,7 +302,7 @@ function ligarAcoesOrcamento() {
     if (acao === 'previa') { orcamentoAtualId = orc.id; tela = 'previa'; renderizar(); }
     if (acao === 'editar') abrirFormulario(orc.id);
     if (acao === 'cliente') abrirVisaoCliente(orc.id);
-    if (acao === 'whats') enviarWhatsApp(orc);
+    if (acao === 'whats') enviarWhatsApp(orc, b);
     if (acao === 'imprimir') imprimir(orc);
     if (acao === 'duplicar') {
       const copia = JSON.parse(JSON.stringify(orc));
@@ -345,7 +345,7 @@ function telaPainel() {
 
   $('#conteudo').innerHTML = `
     <h2 class="titulo-secao">Painel de <b>orçamentos</b></h2>
-    <p class="subtitulo">Crie orçamentos profissionais em minutos, envie pelo WhatsApp e acompanhe a aprovação do cliente em um só lugar. Esta é uma demonstração com dados fictícios — pode testar à vontade.</p>
+    <p class="subtitulo">Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp. Esta é uma demonstração com dados fictícios — pode testar à vontade.</p>
     <div class="grade-indicadores">
       <div class="indicador"><div class="rotulo">Orçamentos no mês</div><div class="valor">${doMes.length}</div><div class="detalhe">${estado.orcamentos.length} no total da demonstração</div></div>
       <div class="indicador"><div class="rotulo">Valor orçado no mês</div><div class="valor">${moeda(valorOrcado)}</div><div class="detalhe">soma dos orçamentos do mês</div></div>
@@ -671,15 +671,16 @@ function telaPrevia() {
   if (!orc) { tela = 'orcamentos'; renderizar(); return; }
   $('#conteudo').innerHTML = `
     <h2 class="titulo-secao">Prévia do <b>orçamento</b> ${seloStatus(orc.status)}</h2>
-    <p class="subtitulo">É assim que o cliente recebe. Envie pelo WhatsApp ou simule a visão dele.</p>
+    <p class="subtitulo">É assim que o cliente recebe no PDF. Toque em Enviar PDF pelo WhatsApp para compartilhar o arquivo, sem link de aprovação.</p>
     ${htmlPrevia(orc)}
     <div class="acoes" style="justify-content:center;margin-top:18px">
-      <button class="btn btn-whats btn-grande" style="width:auto" data-acao="whats" data-id="${orc.id}">Enviar pelo WhatsApp</button>
+      <button class="btn btn-whats btn-grande" style="width:auto" data-acao="whats" data-id="${orc.id}">Enviar PDF pelo WhatsApp</button>
       <button class="btn btn-primario" data-acao="cliente" data-id="${orc.id}">Ver como o cliente</button>
       <button class="btn" data-acao="editar" data-id="${orc.id}">Editar</button>
       <button class="btn" data-acao="imprimir" data-id="${orc.id}">Imprimir / PDF</button>
       <button class="btn" id="btn-voltar">Voltar</button>
     </div>
+    <p class="ajuda-envio">No celular, escolha o WhatsApp na folha de compartilhamento: o PDF vai anexado. Se o compartilhamento não estiver disponível, o PDF é baixado e a conversa abre para você anexar o arquivo.</p>
     <div class="bloco" style="margin-top:18px">
       <h3>🕘 <b>Histórico</b></h3>
       <div class="historico">
@@ -706,7 +707,7 @@ function telaCliente() {
   const encerrado = ['Aprovado', 'Recusado', 'Cancelado', 'Vencido'].includes(orc.status);
   $('#conteudo').innerHTML = `
     <h2 class="titulo-secao">Visão do <b>cliente</b></h2>
-    <p class="subtitulo">Simulação da página que ${esc(cli.nome)} abre pelo link do WhatsApp. Status atual: ${seloStatus(orc.status)}</p>
+    <p class="subtitulo">Simulação interna da visão de ${esc(cli.nome)}; ela não é enviada ao cliente. Status atual: ${seloStatus(orc.status)}</p>
     ${htmlPrevia(orc)}
     ${encerrado
       ? `<div class="bloco" style="margin-top:18px;text-align:center">
@@ -741,37 +742,437 @@ function telaCliente() {
   }
 }
 
-// ---------- WhatsApp / impressão ----------
-function enviarWhatsApp(orc) {
+// ---------- PDF do orçamento / envio pelo WhatsApp ----------
+// O PDF é gerado aqui mesmo, sem biblioteca externa: assim o envio funciona
+// no GitHub Pages e continua disponível offline depois do primeiro acesso.
+function nomeArquivoPDF(orc, cli) {
+  const limpar = (valor) => String(valor || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'cliente';
+  return `Orcamento-${limpar(orc.numero)}-${limpar(cli.nome)}.pdf`;
+}
+function mensagemWhatsAppPDF(orc, cli) {
+  const primeiroNome = String(cli.nome || 'cliente').trim().split(/\s+/)[0] || 'cliente';
+  return `Olá, ${primeiroNome}! Segue o orçamento ${orc.numero} da MRL Marques em PDF. Qualquer dúvida, me chama por aqui.`;
+}
+function bytesWinAnsi(texto) {
+  const especiais = {
+    '€': 128, '‚': 130, 'ƒ': 131, '„': 132, '…': 133, '†': 134, '‡': 135,
+    'ˆ': 136, '‰': 137, 'Š': 138, '‹': 139, 'Œ': 140, 'Ž': 142, '‘': 145,
+    '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '˜': 152,
+    '™': 153, 'š': 154, '›': 155, 'œ': 156, 'ž': 158, 'Ÿ': 159
+  };
+  const limpo = String(texto ?? '')
+    .replace(/−/g, '-').replace(/[◆✓✅]/g, '').replace(/\u00a0/g, ' ');
+  return [...limpo].map((caractere) => {
+    if (Object.prototype.hasOwnProperty.call(especiais, caractere)) return especiais[caractere];
+    const codigo = caractere.codePointAt(0);
+    return codigo <= 255 ? codigo : 63; // "?" para símbolos fora do WinAnsi
+  });
+}
+function textoPDF(texto) {
+  const escapado = bytesWinAnsi(texto).map((byte) => {
+    if (byte === 40 || byte === 41 || byte === 92) return '\\' + String.fromCharCode(byte);
+    if (byte < 32 || byte > 126) return '\\' + byte.toString(8).padStart(3, '0');
+    return String.fromCharCode(byte);
+  }).join('');
+  return `(${escapado})`;
+}
+function larguraTextoPDF(texto, tamanho, negrito) {
+  let largura = 0;
+  for (const caractere of String(texto || '')) {
+    if (caractere === ' ') largura += 0.28;
+    else if ("iljtf.,:;!|'".includes(caractere)) largura += 0.30;
+    else if ('MW@%'.includes(caractere)) largura += 0.90;
+    else if (/[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ]/.test(caractere)) largura += 0.68;
+    else if (/[0-9]/.test(caractere)) largura += 0.56;
+    else largura += 0.52;
+  }
+  return largura * tamanho * (negrito ? 1.04 : 1);
+}
+function quebrarTextoPDF(texto, larguraMaxima, tamanho, negrito) {
+  const paragrafos = String(texto ?? '').split(/\r?\n/);
+  const linhas = [];
+  paragrafos.forEach((paragrafo) => {
+    const palavras = paragrafo.trim().split(/\s+/).filter(Boolean);
+    if (!palavras.length) { linhas.push(''); return; }
+    let linha = '';
+    palavras.forEach((palavraOriginal) => {
+      let palavra = palavraOriginal;
+      while (larguraTextoPDF(palavra, tamanho, negrito) > larguraMaxima && palavra.length > 1) {
+        let corte = palavra.length - 1;
+        while (corte > 1 && larguraTextoPDF(palavra.slice(0, corte), tamanho, negrito) > larguraMaxima) corte--;
+        if (linha) { linhas.push(linha); linha = ''; }
+        linhas.push(palavra.slice(0, corte));
+        palavra = palavra.slice(corte);
+      }
+      const candidata = linha ? `${linha} ${palavra}` : palavra;
+      if (linha && larguraTextoPDF(candidata, tamanho, negrito) > larguraMaxima) {
+        linhas.push(linha);
+        linha = palavra;
+      } else {
+        linha = candidata;
+      }
+    });
+    if (linha) linhas.push(linha);
+  });
+  return linhas.length ? linhas : [''];
+}
+
+function gerarPDFOrcamento(orc) {
   const cli = clienteDe(orc);
   const c = calcular(orc);
-  const primeiroNome = String(cli.nome || '').split(' ')[0];
-  const mensagem = [
-    `Olá, ${primeiroNome}! Preparei seu orçamento da MRL Marques.`,
-    '',
-    `Projeto: ${orc.titulo}`,
-    `Valor total: ${moeda(c.total)}`,
-    c.entrada > 0 ? `Entrada: ${moeda(c.entrada)} · Saldo: ${moeda(c.saldo)}${c.parcelas > 1 ? ` em ${c.parcelas}x de ${moeda(c.valorParcela)}` : ''}` : '',
+  const LARGURA = 595.28;
+  const ALTURA = 841.89;
+  const MARGEM = 42;
+  const CONTEUDO = LARGURA - (MARGEM * 2);
+  const PRETO = [0.04, 0.04, 0.05];
+  const AMARELO = [0.96, 0.77, 0.09];
+  const AMARELO_ESCURO = [0.72, 0.53, 0.04];
+  const TEXTO = [0.13, 0.11, 0.06];
+  const SUAVE = [0.38, 0.35, 0.30];
+  const FUNDO = [0.98, 0.95, 0.86];
+  const LINHA = [0.91, 0.87, 0.78];
+  const BRANCO = [1, 1, 1];
+
+  const paginas = [];
+  let comandos = [];
+  let y = 0;
+  const numero = (valor) => Number(valor).toFixed(2).replace(/\.00$/, '');
+  const cor = (rgb, preenchimento) => `${rgb.map(numero).join(' ')} ${preenchimento ? 'rg' : 'RG'}`;
+
+  function retangulo(x, topo, largura, altura, preenchimento, contorno) {
+    const base = topo - altura;
+    if (preenchimento) comandos.push(`${cor(preenchimento, true)} ${numero(x)} ${numero(base)} ${numero(largura)} ${numero(altura)} re f`);
+    if (contorno) comandos.push(`${cor(contorno, false)} 1 w ${numero(x)} ${numero(base)} ${numero(largura)} ${numero(altura)} re S`);
+  }
+  function linhaHorizontal(x, yy, largura, rgb, espessura) {
+    comandos.push(`${cor(rgb, false)} ${numero(espessura || 1)} w ${numero(x)} ${numero(yy)} m ${numero(x + largura)} ${numero(yy)} l S`);
+  }
+  function texto(valor, x, topo, opcoes) {
+    const o = Object.assign({ tamanho: 11, negrito: false, cor: TEXTO, alinhamento: 'left', largura: 0 }, opcoes || {});
+    let xx = x;
+    const larguraTexto = larguraTextoPDF(valor, o.tamanho, o.negrito);
+    if (o.alinhamento === 'right') xx = x + o.largura - larguraTexto;
+    if (o.alinhamento === 'center') xx = x + ((o.largura - larguraTexto) / 2);
+    comandos.push(`BT /${o.negrito ? 'F2' : 'F1'} ${numero(o.tamanho)} Tf ${cor(o.cor, true)} ${numero(xx)} ${numero(topo - o.tamanho)} Td ${textoPDF(valor)} Tj ET`);
+  }
+  function cabecalho(continuacao) {
+    const alturaCabecalho = continuacao ? 58 : 84;
+    retangulo(0, ALTURA, LARGURA, alturaCabecalho, PRETO);
+    retangulo(0, ALTURA - alturaCabecalho, LARGURA, 4, AMARELO);
+    const topoLogo = ALTURA - (continuacao ? 13 : 18);
+    retangulo(MARGEM, topoLogo, 52, 32, PRETO, AMARELO);
+    texto('MRL', MARGEM, topoLogo - 7, { tamanho: 15, negrito: true, cor: BRANCO, alinhamento: 'center', largura: 52 });
+    texto('MRL Marques', MARGEM + 64, topoLogo - 1, { tamanho: continuacao ? 18 : 23, negrito: true, cor: BRANCO });
+    if (!continuacao) {
+      texto('Sistemas e automações para pequenos negócios', MARGEM + 64, topoLogo - 29, { tamanho: 10.5, cor: [0.86, 0.84, 0.78] });
+    }
+    texto('WhatsApp (12) 99142-1077', LARGURA - MARGEM - 190, topoLogo - 3, {
+      tamanho: 11, negrito: true, cor: AMARELO, alinhamento: 'right', largura: 190
+    });
+    y = ALTURA - alturaCabecalho - 28;
+  }
+  function novaPagina(continuacao) {
+    comandos = [];
+    paginas.push(comandos);
+    cabecalho(Boolean(continuacao));
+  }
+  function garantir(altura) {
+    if (y - altura < 58) novaPagina(true);
+  }
+  function escrever(valor, x, largura, opcoes) {
+    const o = Object.assign({ tamanho: 11, negrito: false, cor: TEXTO, alinhamento: 'left', alturaLinha: 15 }, opcoes || {});
+    const linhas = quebrarTextoPDF(valor, largura, o.tamanho, o.negrito);
+    linhas.forEach((linha) => {
+      garantir(o.alturaLinha);
+      texto(linha, x, y, Object.assign({}, o, { largura }));
+      y -= o.alturaLinha;
+    });
+    return linhas.length * o.alturaLinha;
+  }
+  function blocoTexto(linhas, preenchimento) {
+    const altura = linhas.reduce((soma, item) => soma + (item.alturaLinha || 15), 0) + 20;
+    garantir(altura);
+    const topo = y + 4;
+    retangulo(MARGEM, topo, CONTEUDO, altura, preenchimento || FUNDO, LINHA);
+    y -= 8;
+    linhas.forEach((item) => escrever(item.texto, MARGEM + 14, CONTEUDO - 28, item));
+    y -= 12;
+  }
+
+  novaPagina(false);
+  texto('ORÇAMENTO', MARGEM, y, { tamanho: 22, negrito: true, cor: TEXTO });
+  texto(orc.numero, LARGURA - MARGEM - 210, y, {
+    tamanho: 15, negrito: true, cor: AMARELO_ESCURO, alinhamento: 'right', largura: 210
+  });
+  y -= 30;
+  escrever(orc.titulo || 'Proposta comercial', MARGEM, CONTEUDO, { tamanho: 16, negrito: true, alturaLinha: 21 });
+  escrever(`Emitido em ${dataBR(orc.criadoEm)}  •  Válido até ${dataBR(orc.validade)}`, MARGEM, CONTEUDO, {
+    tamanho: 10.5, cor: SUAVE, alturaLinha: 16
+  });
+  y -= 8;
+
+  const contatoCliente = [
+    cli.empresa, cli.cidade,
+    cli.whatsapp ? `WhatsApp ${cli.whatsapp}` : '',
+    cli.email
+  ].filter(Boolean).join('  •  ');
+  blocoTexto([
+    { texto: `Orçamento para: ${cli.nome || 'Cliente'}`, tamanho: 12.5, negrito: true, alturaLinha: 18 },
+    { texto: contatoCliente || 'Dados do cliente conforme cadastro.', tamanho: 10.5, cor: SUAVE, alturaLinha: 15 }
+  ]);
+
+  escrever('Itens do orçamento', MARGEM, CONTEUDO, { tamanho: 14, negrito: true, alturaLinha: 20 });
+  y -= 4;
+  const colunas = [
+    { x: MARGEM, largura: 275 },
+    { x: MARGEM + 275, largura: 42 },
+    { x: MARGEM + 317, largura: 94 },
+    { x: MARGEM + 411, largura: 100 }
+  ];
+  function cabecalhoTabela() {
+    garantir(30);
+    retangulo(MARGEM, y + 4, CONTEUDO, 28, PRETO);
+    texto('Item', colunas[0].x + 10, y - 3, { tamanho: 10.5, negrito: true, cor: AMARELO });
+    texto('Qtd.', colunas[1].x, y - 3, { tamanho: 10.5, negrito: true, cor: AMARELO, alinhamento: 'center', largura: colunas[1].largura });
+    texto('Valor', colunas[2].x, y - 3, { tamanho: 10.5, negrito: true, cor: AMARELO, alinhamento: 'right', largura: colunas[2].largura - 8 });
+    texto('Subtotal', colunas[3].x, y - 3, { tamanho: 10.5, negrito: true, cor: AMARELO, alinhamento: 'right', largura: colunas[3].largura - 10 });
+    y -= 32;
+  }
+  cabecalhoTabela();
+  (orc.itens || []).forEach((item, indice) => {
+    const linhasDescricao = quebrarTextoPDF(item.descricao || 'Item', colunas[0].largura - 20, 11, true);
+    const linhasDetalhes = item.detalhes
+      ? quebrarTextoPDF(item.detalhes, colunas[0].largura - 20, 9.5, false)
+      : [];
+    const altura = Math.max(34, (linhasDescricao.length * 15) + (linhasDetalhes.length * 13) + 14);
+    if (y - altura < 58) {
+      novaPagina(true);
+      cabecalhoTabela();
+    }
+    if (indice % 2 === 1) retangulo(MARGEM, y + 4, CONTEUDO, altura, [0.99, 0.98, 0.94]);
+    let yy = y - 4;
+    linhasDescricao.forEach((linha) => {
+      texto(linha, colunas[0].x + 10, yy, { tamanho: 11, negrito: true });
+      yy -= 15;
+    });
+    linhasDetalhes.forEach((linha) => {
+      texto(linha, colunas[0].x + 10, yy, { tamanho: 9.5, cor: SUAVE });
+      yy -= 13;
+    });
+    texto(String(item.quantidade ?? 0), colunas[1].x, y - 4, {
+      tamanho: 11, alinhamento: 'center', largura: colunas[1].largura
+    });
+    texto(moeda(item.valorUnitario), colunas[2].x, y - 4, {
+      tamanho: 11, alinhamento: 'right', largura: colunas[2].largura - 8
+    });
+    texto(moeda(Number(item.quantidade || 0) * Number(item.valorUnitario || 0)), colunas[3].x, y - 4, {
+      tamanho: 11, negrito: true, alinhamento: 'right', largura: colunas[3].largura - 10
+    });
+    y -= altura;
+    linhaHorizontal(MARGEM, y + 4, CONTEUDO, LINHA, 0.7);
+  });
+  y -= 14;
+
+  const linhasTotais = [
+    ['Subtotal', moeda(c.subtotal), false],
+    ...(c.desconto > 0 ? [['Desconto', `- ${moeda(c.desconto)}`, false]] : []),
+    ['Total', moeda(c.total), true],
+    ...(c.entrada > 0 ? [['Entrada', moeda(c.entrada), false]] : []),
+    ...(c.saldo > 0 ? [[
+      'Saldo',
+      `${moeda(c.saldo)}${c.parcelas > 1 ? ` em ${c.parcelas}x de ${moeda(c.valorParcela)}` : ''}`,
+      false
+    ]] : [])
+  ];
+  garantir((linhasTotais.length * 19) + 18);
+  const xTotais = LARGURA - MARGEM - 300;
+  linhasTotais.forEach(([rotulo, valor, destaque], indice) => {
+    if (destaque) linhaHorizontal(xTotais, y + 5, 300, AMARELO, 2);
+    texto(rotulo, xTotais, y, { tamanho: destaque ? 14 : 11.5, negrito: destaque });
+    texto(valor, xTotais + 110, y, {
+      tamanho: destaque ? 15 : 11.5, negrito: destaque,
+      cor: destaque ? AMARELO_ESCURO : TEXTO, alinhamento: 'right', largura: 190
+    });
+    y -= indice === linhasTotais.length - 1 ? 24 : 19;
+  });
+
+  const condicoes = [
+    `Pagamento: ${orc.pagamento || 'A combinar'}`,
+    `Prazo de entrega: ${orc.prazo || 'A combinar'}`,
     `Validade: ${dataBR(orc.validade)}`,
-    '',
-    (modo === 'real' && orc.token)
-      ? `Você pode conferir todos os itens e aprovar por aqui: ${location.origin}${location.pathname}?orc=${orc.token}`
-      : 'Qualquer dúvida, me chama por aqui. Para aprovar, é só responder esta mensagem.'
-  ].filter(Boolean).join('\n');
-  const numero = soDigitos(cli.whatsapp);
-  const destino = numero.length >= 10 ? `55${numero}` : WHATSAPP_MRL;
-  window.open(`https://wa.me/${destino}?text=${encodeURIComponent(mensagem)}`, '_blank');
-  if (['Rascunho', 'Ajuste solicitado'].includes(orc.status)) {
-    mudarStatus(orc, 'Enviado', 'Enviado pelo WhatsApp');
-    toast('WhatsApp aberto com a mensagem pronta. Status: Enviado.');
-    renderizar();
+    `Incluso: ${orc.inclusos || '—'}`,
+    `Não incluso: ${orc.naoInclusos || '—'}`,
+    `Observações: ${orc.observacoes || '—'}`
+  ];
+  escrever('Condições', MARGEM, CONTEUDO, { tamanho: 14, negrito: true, alturaLinha: 20 });
+  y -= 3;
+  blocoTexto(condicoes.map((item) => ({ texto: item, tamanho: 10.5, alturaLinha: 15 })));
+  escrever('Qualquer dúvida, fale com a MRL Marques pelo WhatsApp (12) 99142-1077.', MARGEM, CONTEUDO, {
+    tamanho: 10.5, cor: SUAVE, alinhamento: 'center', alturaLinha: 15
+  });
+
+  paginas.forEach((comandosPagina, indice) => {
+    const comandosAntes = comandos;
+    comandos = comandosPagina;
+    linhaHorizontal(MARGEM, 42, CONTEUDO, LINHA, 0.8);
+    texto('MRL Marques  •  WhatsApp (12) 99142-1077', MARGEM, 34, { tamanho: 8.5, cor: SUAVE });
+    texto(`Página ${indice + 1} de ${paginas.length}`, LARGURA - MARGEM - 120, 34, {
+      tamanho: 8.5, cor: SUAVE, alinhamento: 'right', largura: 120
+    });
+    comandos = comandosAntes;
+  });
+
+  const objetos = [];
+  const primeiroIdPagina = 5;
+  const idsPaginas = paginas.map((_, indice) => primeiroIdPagina + (indice * 2));
+  objetos[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objetos[2] = `<< /Type /Pages /Kids [${idsPaginas.map((id) => `${id} 0 R`).join(' ')}] /Count ${paginas.length} >>`;
+  objetos[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objetos[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  paginas.forEach((comandosPagina, indice) => {
+    const idPagina = idsPaginas[indice];
+    const conteudo = comandosPagina.join('\n');
+    objetos[idPagina] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${numero(LARGURA)} ${numero(ALTURA)}] ` +
+      `/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${idPagina + 1} 0 R >>`;
+    objetos[idPagina + 1] = `<< /Length ${conteudo.length} >>\nstream\n${conteudo}\nendstream`;
+  });
+  const idInfo = primeiroIdPagina + (paginas.length * 2);
+  objetos[idInfo] = `<< /Title ${textoPDF(`Orçamento ${orc.numero} - MRL Marques`)} /Author (MRL Marques) >>`;
+
+  let pdf = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';
+  const deslocamentos = [0];
+  for (let id = 1; id < objetos.length; id++) {
+    deslocamentos[id] = pdf.length;
+    pdf += `${id} 0 obj\n${objetos[id]}\nendobj\n`;
+  }
+  const inicioXref = pdf.length;
+  pdf += `xref\n0 ${objetos.length}\n0000000000 65535 f \n`;
+  for (let id = 1; id < objetos.length; id++) {
+    pdf += `${String(deslocamentos[id]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objetos.length} /Root 1 0 R /Info ${idInfo} 0 R >>\nstartxref\n${inicioXref}\n%%EOF`;
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 255;
+  return new Blob([bytes], { type: 'application/pdf' });
+}
+
+let enviandoPDF = false;
+function concluirEnvioPDF(orc) {
+  // Não regride um orçamento já visualizado/aprovado/encerrado ao reenviar o PDF.
+  if (['Rascunho', 'Ajuste solicitado', 'Enviado'].includes(orc.status)) {
+    mudarStatus(orc, 'Enviado', 'Enviado pelo WhatsApp (PDF)');
   } else {
-    toast('WhatsApp aberto com a mensagem pronta.');
+    registrar(orc, 'Enviado pelo WhatsApp (PDF)');
+    salvar();
+    sincronizar('salvarOrcamento', { orcamento: orc, cliente: clienteDe(orc) });
+  }
+  renderizar();
+}
+function baixarArquivoPDF(arquivo, urlExistente) {
+  const url = urlExistente || URL.createObjectURL(arquivo);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = arquivo.name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), urlExistente ? 60000 : 4000);
+}
+async function enviarWhatsApp(orc, botao) {
+  if (enviandoPDF) return;
+  enviandoPDF = true;
+  const textoOriginalBotao = botao ? botao.textContent : '';
+  if (botao) { botao.disabled = true; botao.textContent = 'Gerando PDF...'; }
+  try {
+    const cli = clienteDe(orc);
+    const mensagem = mensagemWhatsAppPDF(orc, cli);
+    let arquivo;
+    try {
+      const blob = gerarPDFOrcamento(orc);
+      arquivo = new File([blob], nomeArquivoPDF(orc, cli), { type: 'application/pdf' });
+    } catch (erro) {
+      toast('Não consegui gerar o PDF. Abrindo a impressão para salvar em PDF.');
+      imprimir(orc);
+      return;
+    }
+
+    const dadosCompartilhar = {
+      title: `Orçamento ${orc.numero} — MRL Marques`,
+      text: mensagem,
+      files: [arquivo]
+    };
+    let podeCompartilhar = false;
+    try {
+      podeCompartilhar = Boolean(navigator.share) &&
+        (!navigator.canShare || navigator.canShare(dadosCompartilhar));
+    } catch (erro) {
+      podeCompartilhar = false;
+    }
+
+    if (podeCompartilhar) {
+      try {
+        await navigator.share(dadosCompartilhar);
+        concluirEnvioPDF(orc);
+        toast('PDF compartilhado. Status: Enviado.');
+        return;
+      } catch (erro) {
+        if (erro && erro.name === 'AbortError') {
+          toast('Envio cancelado. O orçamento não foi marcado como enviado.');
+          return;
+        }
+        // Qualquer outra falha cai para o download + conversa do WhatsApp.
+      }
+    }
+
+    baixarArquivoPDF(arquivo);
+    const numeroCliente = soDigitos(cli.whatsapp);
+    const destino = numeroCliente.length >= 10 ? `55${numeroCliente}` : WHATSAPP_MRL;
+    window.open(`https://wa.me/${destino}?text=${encodeURIComponent(mensagem)}`, '_blank');
+    concluirEnvioPDF(orc);
+    toast('PDF baixado: anexe o arquivo na conversa do WhatsApp que abriu.');
+  } finally {
+    enviandoPDF = false;
+    if (botao && botao.isConnected) {
+      botao.disabled = false;
+      botao.textContent = textoOriginalBotao;
+    }
   }
 }
 function imprimir(orc) {
-  $('#area-impressao').innerHTML = htmlPrevia(orc);
-  window.print();
+  // Abre a aba ainda dentro do clique: no iPhone/PWA isso evita o bloqueio
+  // de popup e não depende do window.print(), que costuma falhar nesse ambiente.
+  let novaAba = null;
+  try { novaAba = window.open('', '_blank'); } catch (erro) { novaAba = null; }
+
+  let arquivo;
+  try {
+    const cli = clienteDe(orc);
+    arquivo = new File([gerarPDFOrcamento(orc)], nomeArquivoPDF(orc, cli), { type: 'application/pdf' });
+  } catch (erro) {
+    if (novaAba && !novaAba.closed) novaAba.close();
+    $('#area-impressao').innerHTML = htmlPrevia(orc);
+    window.print();
+    toast('Não consegui gerar o PDF. Abrindo a impressão da página.');
+    return;
+  }
+
+  const url = URL.createObjectURL(arquivo);
+  if (novaAba && !novaAba.closed) {
+    try {
+      novaAba.location.href = url;
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast('PDF aberto em nova aba para imprimir ou salvar.');
+      return;
+    } catch (erro) {
+      try { novaAba.close(); } catch (e) { /* aba já fechada */ }
+    }
+  }
+
+  baixarArquivoPDF(arquivo, url);
+  toast('Popup bloqueado: o PDF foi baixado para imprimir ou salvar.');
 }
 
 // ---------- clientes ----------
@@ -857,7 +1258,7 @@ function telaAcesso() {
   $('#conteudo').innerHTML = `
     <div style="max-width:460px;margin:24px auto">
       <h2 class="titulo-secao" style="text-align:center">MRL <b>Orçamentos</b></h2>
-      <p class="subtitulo" style="text-align:center">Crie orçamentos profissionais em minutos, envie pelo WhatsApp e acompanhe a aprovação do cliente.</p>
+      <p class="subtitulo" style="text-align:center">Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp.</p>
       <div class="bloco">
         <h3>👀 Ver <b>demonstração</b></h3>
         <p class="subtitulo">Entre sem senha e teste tudo com dados fictícios. Nada é enviado para servidor e a demonstração nunca toca na planilha real.</p>

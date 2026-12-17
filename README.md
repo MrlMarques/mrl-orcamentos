@@ -5,14 +5,14 @@
 ![Google Sheets](https://img.shields.io/badge/banco-Google%20Sheets-34a853)
 ![Apps Script](https://img.shields.io/badge/ponte-Apps%20Script-4285f4)
 
-> Crie orçamentos profissionais em minutos, envie pelo WhatsApp e acompanhe a aprovação do cliente em um só lugar.
+> Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp.
 
 🔗 **Demonstração:** https://mrlmarques.github.io/mrl-orcamentos/
 *(o link entra no ar assim que o GitHub Pages for ativado neste repositório)*
 
 ## Visão geral
 
-O **MRL Orçamentos** é a ferramenta comercial da **MRL Marques** para montar propostas sem mandar preço solto no WhatsApp. Você preenche os dados do cliente, escolhe os itens do catálogo ou digita itens manuais, o sistema calcula tudo, gera uma prévia profissional e envia pelo WhatsApp. O cliente abre o link, confere e aprova — e o status muda no seu painel.
+O **MRL Orçamentos** é a ferramenta comercial da **MRL Marques** para montar propostas sem mandar preço solto no WhatsApp. Você preenche os dados do cliente, escolhe os itens do catálogo ou digita itens manuais, o sistema calcula tudo, gera uma prévia profissional e envia o orçamento em PDF pelo WhatsApp — sem link de aprovação na mensagem.
 
 Serve para a própria MRL Marques e pode ser adaptado para oficinas, salões, pet shops, lojas, gráficas, marcenarias e prestadores de serviço em geral.
 
@@ -36,11 +36,11 @@ Enquanto a URL da planilha não for configurada, a tela inicial mostra apenas a 
 - **Valores** — desconto em % ou R$, entrada com atalho de 50%, saldo, parcelamento e forma de pagamento, tudo calculado na hora
 - **Condições** — observações, itens inclusos e não inclusos
 - **Prévia profissional** — o orçamento do jeito que o cliente recebe, com identidade MRL Marques
-- **Enviar pelo WhatsApp** — abre a conversa do cliente com a mensagem pronta (no modo real, com o link de aprovação)
-- **Página do cliente** — link próprio por orçamento, sem senha, com botões **Aprovar**, **Solicitar ajuste** e **Recusar**; a resposta atualiza o status e o histórico
+- **Enviar PDF pelo WhatsApp** — gera um PDF A4 com a identidade MRL Marques e uma mensagem curta de acompanhamento, sem link. No celular, a folha de compartilhamento permite escolher o WhatsApp e enviar o PDF anexado; se o compartilhamento não estiver disponível, o PDF é baixado e a conversa do cliente abre para anexar o arquivo
 - **Clientes** — histórico e totais orçados/aprovados por cliente
 - **Catálogo de serviços** — preços sugeridos prontos para usar e cadastro de novos serviços
-- **Duplicar, excluir e imprimir/PDF** em folha A4 limpa
+- **Duplicar e excluir** orçamentos
+- **Imprimir / PDF** — gera o mesmo PDF A4 e abre em nova aba para imprimir ou salvar pelo visualizador (ideal no iPhone/PWA); se o popup for bloqueado, baixa o arquivo automaticamente
 - **PWA instalável** — funciona no celular como aplicativo, com navegação inferior e campos que não disparam zoom no iPhone
 
 ## Como funciona o fluxo
@@ -50,11 +50,11 @@ Enquanto a URL da planilha não for configurada, a tela inicial mostra apenas a 
 3. Monta o orçamento com itens do catálogo ou manuais.
 4. Informa desconto, entrada, pagamento, prazo e validade — os totais calculam sozinhos.
 5. Confere a prévia profissional.
-6. Toca em **Enviar pelo WhatsApp**: a conversa do cliente abre com a mensagem e o link prontos, e você confirma o envio.
-7. O cliente abre o link, confere os itens e toca em **Aprovar orçamento** ou **Solicitar ajuste**.
-8. O status e o histórico são atualizados no painel e na planilha.
+6. Toca em **Enviar PDF pelo WhatsApp**: o sistema gera o PDF do orçamento, sem link de aprovação.
+7. No celular, escolha o **WhatsApp** na folha de compartilhamento e o contato do cliente; o PDF vai anexado com uma mensagem curta. Se o compartilhamento não estiver disponível, o PDF é baixado e a conversa abre para você anexar o arquivo.
+8. Ao concluir o compartilhamento (ou o fallback de download + conversa), o orçamento é marcado como **Enviado** e o histórico registra **“Enviado pelo WhatsApp (PDF)”** — na demonstração e no modo real. Cancelar a folha de compartilhamento não marca como enviado.
 
-> No WhatsApp comum, o sistema abre a conversa com a mensagem pronta e você confirma o envio. Envio totalmente automático exigiria a API oficial paga do WhatsApp.
+> No WhatsApp comum, quem confirma o envio é você: o sistema entrega o PDF pronto para compartilhar ou anexar. Envio totalmente automático exigiria a API oficial paga do WhatsApp.
 
 ## Arquitetura
 
@@ -62,17 +62,14 @@ Enquanto a URL da planilha não for configurada, a tela inicial mostra apenas a 
 flowchart LR
     A[PWA no GitHub Pages] -->|senha + dados| B[Apps Script]
     B --> C[(Planilha Google)]
-    A -->|link com token| D[Página do cliente]
-    D -->|aprovar / ajuste / recusar| B
-    A -->|mensagem pronta| E[WhatsApp do cliente]
+    A -->|gera PDF A4| D[PDF do orçamento]
+    D -->|compartilhar ou anexar| E[WhatsApp do cliente]
 ```
 
-- **PWA no GitHub Pages** — telas do sistema e página pública do orçamento, sem servidor próprio
+- **PWA no GitHub Pages** — telas do sistema e geração do PDF no próprio navegador, sem servidor próprio e sem biblioteca externa de PDF
 - **Google Sheets** — banco de dados, com uma aba para cada parte do sistema
 - **Apps Script** — a ponte entre o PWA e a planilha, com trava de gravação (`LockService`)
 - **Senha do painel** guardada somente nas propriedades do Apps Script (`SENHA_ORCAMENTOS`), nunca no código do site
-- **Token público** longo e diferente para cada orçamento: o cliente só enxerga o orçamento dele, sem acesso ao painel nem a outros clientes
-- Orçamento aprovado, recusado ou vencido não aceita nova resposta pelo link
 
 Para um cliente pagante, a planilha e o Apps Script ficam **na conta Google do próprio cliente** — os dados são dele, no Drive dele.
 
@@ -82,9 +79,9 @@ Para um cliente pagante, a planilha e o Apps Script ficam **na conta Google do p
 |---|---|
 | `Clientes` | Nome, empresa, WhatsApp, e-mail e cidade |
 | `Servicos` | Catálogo com descrição e preço sugerido |
-| `Orcamentos` | Número, cliente, título, status, valores, condições, token público e datas |
+| `Orcamentos` | Número, cliente, título, status, valores, condições e datas |
 | `ItensOrcamento` | Itens de cada orçamento, com quantidade e valores |
-| `Historico` | Cada evento: criado, enviado, visualizado, aprovado, ajuste, recusado, vencido |
+| `Historico` | Cada evento: criado, enviado pelo WhatsApp (PDF), editado e mudanças de status |
 
 ## Como ativar o modo real (passo a passo)
 
@@ -104,7 +101,7 @@ Para um cliente pagante, a planilha e o Apps Script ficam **na conta Google do p
 mrl-orcamentos/
 ├── index.html          # página do sistema (layout e estilos)
 ├── js/
-│   └── app.js          # lógica: painel, orçamentos, clientes, catálogo
+│   └── app.js          # lógica: painel, orçamentos, clientes, catálogo e PDF
 ├── manifest.json       # instalação como aplicativo (PWA)
 ├── sw.js               # cache para abrir rápido e funcionar offline
 ├── icon.svg            # ícone MRL Marques
@@ -114,7 +111,7 @@ mrl-orcamentos/
 
 ## Tecnologias
 
-- HTML, CSS e JavaScript puro, sem dependências externas
+- HTML, CSS e JavaScript puro, sem dependências externas — inclusive a geração do PDF, feita no navegador
 - PWA instalável com service worker e cache versionado
 - Google Sheets como banco de dados
 - Google Apps Script como ponte segura

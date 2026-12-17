@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MRL Orçamentos — MRL Marques</title>
-<meta name="description" content="Crie orçamentos profissionais em minutos, envie pelo WhatsApp e acompanhe a aprovação do cliente. Demonstração com dados fictícios.">
+<meta name="description" content="Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp. Demonstração com dados fictícios.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -126,6 +126,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
 .previa .condicoes{background:#faf3dc;border-radius:12px;padding:14px;margin-top:16px;font-size:14px;line-height:1.6}
 .historico{font-size:14px;color:var(--suave);line-height:1.7}
 .historico b{color:var(--texto)}
+.ajuda-envio{color:var(--suave);font-size:13px;line-height:1.5;text-align:center;max-width:680px;margin:12px auto 0}
 .toast{
   position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:60;
   background:#1e1e26;border:1px solid var(--amarelo);color:var(--texto);border-radius:12px;
@@ -193,7 +194,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
 <div class="toast" id="toast"></div>
 <div id="area-impressao"></div>
 
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
