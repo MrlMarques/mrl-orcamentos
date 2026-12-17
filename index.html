@@ -6,6 +6,7 @@
 <title>MRL Orçamentos — MRL Marques</title>
 <meta name="description" content="Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp. Demonstração com dados fictícios.">
 <link rel="manifest" href="manifest.json">
+<link rel="preload" as="image" href="assets/entrada-mrl.webp" type="image/webp">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#0a0a0c">
@@ -38,10 +39,9 @@ a{color:var(--amarelo2)}
 .topo-interno{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo-marca{
-  width:42px;height:42px;border-radius:10px;background:#000;border:2px solid var(--amarelo);
-  display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px;letter-spacing:.5px;flex:none;
+  width:46px;height:46px;border-radius:50%;background:#000;border:2px solid var(--amarelo);
+  object-fit:cover;flex:none;display:block;
 }
-.logo-marca span{color:var(--amarelo)}
 .logo h1{font-size:18px;line-height:1.1}
 .logo h1 b{color:var(--amarelo)}
 .logo small{color:var(--suave);font-size:12px}
@@ -129,7 +129,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
 .ajuda-envio{color:var(--suave);font-size:13px;line-height:1.5;text-align:center;max-width:680px;margin:12px auto 0}
 .acesso-wrap{max-width:480px;margin:8px auto 0}
 .acesso-hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--borda);background:#000}
-.acesso-hero img{display:block;width:100%;height:clamp(340px,58vh,540px);object-fit:cover;object-position:50% 40%}
+.acesso-hero img{display:block;width:100%;height:clamp(360px,62vh,560px);object-fit:cover;object-position:50% 50%}
 .acesso-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.05) 45%,rgba(10,10,12,.55) 78%,rgba(10,10,12,.92) 100%)}
 .acesso-hero-texto{position:absolute;left:0;right:0;bottom:64px;z-index:2;text-align:center;padding:0 18px}
 .acesso-hero-texto h2{font-size:27px;text-shadow:0 2px 14px rgba(0,0,0,.9)}
@@ -137,6 +137,45 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
 .acesso-hero-texto p{color:#e8e2d2;font-size:14px;margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.95)}
 .acesso-cartoes{position:relative;z-index:3;margin:-52px 14px 0}
 .acesso-cartoes .bloco{background:rgba(23,23,29,.97);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+/* ---------- animação de entrada (splash) ---------- */
+#splash{
+  position:fixed;inset:0;z-index:100;background:#050506;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;cursor:pointer;transition:opacity .45s ease;
+}
+#splash.splash-sair{opacity:0;pointer-events:none}
+.splash-arte{position:relative;width:min(88vw,430px)}
+.splash-arte::before{
+  content:'';position:absolute;inset:8% 4%;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,197,24,.42),rgba(245,197,24,.12) 55%,transparent 72%);
+  filter:blur(28px);animation:splashBrilho 1.8s ease-in-out both;
+}
+.splash-arte img{
+  position:relative;display:block;width:100%;height:auto;
+  animation:splashArte 1.5s cubic-bezier(.22,.8,.32,1) both;
+}
+.splash-linha{
+  width:min(64vw,300px);height:3px;border-radius:999px;margin-top:10px;
+  background:linear-gradient(90deg,transparent,var(--amarelo),transparent);
+  transform-origin:center;animation:splashLinha 1.1s .35s cubic-bezier(.22,.8,.32,1) both;
+}
+.splash-texto{
+  margin-top:16px;font-size:clamp(22px,6vw,30px);font-weight:900;letter-spacing:.22em;
+  text-align:center;text-indent:.22em;animation:splashTexto .9s .55s ease both;
+}
+.splash-texto b{color:var(--amarelo)}
+.splash-sub{
+  margin-top:8px;color:var(--suave);font-size:13px;letter-spacing:.14em;text-align:center;
+  animation:splashTexto .9s .8s ease both;
+}
+@keyframes splashArte{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes splashBrilho{0%{opacity:0;transform:scale(.85)}55%{opacity:1}100%{opacity:.75;transform:scale(1.06)}}
+@keyframes splashLinha{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes splashTexto{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  #splash{transition:none}
+  .splash-arte::before,.splash-arte img,.splash-linha,.splash-texto,.splash-sub{animation:none}
+}
 .toast{
   position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:60;
   background:#1e1e26;border:1px solid var(--amarelo);color:var(--texto);border-radius:12px;
@@ -167,7 +206,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
 }
 @media print{
   body{background:#fff;padding:0}
-  .topo,main,.nav-inferior,.rodape,.toast{display:none !important}
+  .topo,main,.nav-inferior,.rodape,.toast,#splash{display:none !important}
   #area-impressao{display:block}
   #area-impressao .previa{max-width:none;border-radius:0;padding:10mm}
   @page{size:A4;margin:10mm}
@@ -176,10 +215,44 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
 </head>
 <body>
 
+<div id="splash" role="presentation" aria-hidden="true">
+  <div class="splash-arte">
+    <picture>
+      <source srcset="assets/entrada-mrl.webp" type="image/webp">
+      <img src="assets/entrada-mrl.jpg" alt="" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="splash-linha"></div>
+  <div class="splash-texto">MRL <b>ORÇAMENTOS</b></div>
+  <div class="splash-sub">SISTEMAS • AUTOMAÇÕES • PWA</div>
+</div>
+<script>
+  // Animação de entrada: roda uma vez por abertura; tocar pula.
+  (function () {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+    var reduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var encerrado = false;
+    function remover() { if (splash.parentNode) splash.parentNode.removeChild(splash); }
+    function sair() {
+      if (encerrado) return;
+      encerrado = true;
+      splash.classList.add('splash-sair');
+      setTimeout(remover, reduzido ? 0 : 480);
+    }
+    splash.addEventListener('click', sair);
+    setTimeout(sair, reduzido ? 150 : 1650);
+    setTimeout(remover, 3500); // segurança: nunca trava a entrada
+  })();
+</script>
+
 <header class="topo">
   <div class="topo-interno">
     <div class="logo">
-      <div class="logo-marca">MRL<span>◆</span></div>
+      <picture>
+        <source srcset="assets/logo-circular.webp" type="image/webp">
+        <img class="logo-marca" src="assets/logo-circular.jpg" alt="MRL Marques" width="46" height="46">
+      </picture>
       <div>
         <h1>MRL <b>Orçamentos</b></h1>
         <small>Orçamentos profissionais pelo WhatsApp</small>
@@ -204,7 +277,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
 <div class="toast" id="toast"></div>
 <div id="area-impressao"></div>
 
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

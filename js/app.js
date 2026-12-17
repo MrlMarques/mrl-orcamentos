@@ -1259,8 +1259,8 @@ function telaAcesso() {
     <div class="acesso-wrap">
       <div class="acesso-hero">
         <picture>
-          <source srcset="assets/logo-mrl.webp" type="image/webp">
-          <img src="assets/logo-mrl.jpg" alt="MRL Marques — sistemas, automações e PWA" fetchpriority="high">
+          <source srcset="assets/entrada-mrl.webp" type="image/webp">
+          <img src="assets/entrada-mrl.jpg" alt="MRL Marques — núcleo hexagonal de conectores" fetchpriority="high">
         </picture>
         <div class="acesso-hero-texto">
           <h2>MRL <b>Orçamentos</b></h2>
