@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo-mrl.jpg" alt="MRL Marques — sistemas, automações e PWA" width="340">
+</p>
+
 # 🧾 MRL Orçamentos — Orçamentos profissionais pelo WhatsApp
 
 ![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-f5c518)
