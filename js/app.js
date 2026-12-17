@@ -1256,9 +1256,18 @@ function telaAcesso() {
   $('#abas').innerHTML = '';
   $('#nav-inferior').innerHTML = '';
   $('#conteudo').innerHTML = `
-    <div style="max-width:460px;margin:24px auto">
-      <h2 class="titulo-secao" style="text-align:center">MRL <b>Orçamentos</b></h2>
-      <p class="subtitulo" style="text-align:center">Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp.</p>
+    <div class="acesso-wrap">
+      <div class="acesso-hero">
+        <picture>
+          <source srcset="assets/logo-mrl.webp" type="image/webp">
+          <img src="assets/logo-mrl.jpg" alt="MRL Marques — sistemas, automações e PWA" fetchpriority="high">
+        </picture>
+        <div class="acesso-hero-texto">
+          <h2>MRL <b>Orçamentos</b></h2>
+          <p>Crie orçamentos profissionais em minutos e envie o PDF pelo WhatsApp.</p>
+        </div>
+      </div>
+      <div class="acesso-cartoes">
       <div class="bloco">
         <h3>👀 Ver <b>demonstração</b></h3>
         <p class="subtitulo">Entre sem senha e teste tudo com dados fictícios. Nada é enviado para servidor e a demonstração nunca toca na planilha real.</p>
@@ -1275,6 +1284,7 @@ function telaAcesso() {
           </form>`
         : `<p class="subtitulo">O modo real ainda não foi ligado nesta vitrine. Para ativar: implante o <b>apps-script/Codigo.gs</b> na planilha Google e configure a URL <b>/exec</b> em <b>URL_PLANILHA</b>, no topo do <b>js/app.js</b>. O passo a passo está no README do projeto.</p>
           <button class="btn btn-grande" disabled style="opacity:.5">Entrar (aguardando configuração)</button>`}
+      </div>
       </div>
     </div>`;
   $('#btn-demo').addEventListener('click', () => {
