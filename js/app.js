@@ -11,7 +11,7 @@ const WHATSAPP_MRL = '5512991421077';
 // URL do Apps Script publicado como app da web (termina em /exec).
 // TODO: preencher com a URL enviada após implantar o apps-script/Codigo.gs
 // na planilha. Enquanto estiver vazia, só o modo demonstração fica disponível.
-const URL_PLANILHA = '';
+const URL_PLANILHA = 'https://script.google.com/macros/s/AKfycbzVC1x3LI9b3rBN0nZKkaNtT-kte2JTV9fFgHEyRwmeNkWKhD8sbAecNGbBgdi76boDgg/exec';
 
 let modo = 'demo';        // 'demo' (localStorage) | 'real' (planilha Google)
 let senhaAtual = '';      // só em memória, nunca gravada no navegador
