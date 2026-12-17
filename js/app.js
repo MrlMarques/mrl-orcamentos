@@ -779,17 +779,9 @@ function textoPDF(texto) {
   }).join('');
   return `(${escapado})`;
 }
-function larguraTextoPDF(texto, tamanho, negrito) {
-  let largura = 0;
-  for (const caractere of String(texto || '')) {
-    if (caractere === ' ') largura += 0.28;
-    else if ("iljtf.,:;!|'".includes(caractere)) largura += 0.30;
-    else if ('MW@%'.includes(caractere)) largura += 0.90;
-    else if (/[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ]/.test(caractere)) largura += 0.68;
-    else if (/[0-9]/.test(caractere)) largura += 0.56;
-    else largura += 0.52;
-  }
-  return largura * tamanho * (negrito ? 1.04 : 1);
+function larguraTextoPDF(texto, tamanho) {
+  // Courier é monoespaçada: todos os caracteres têm 0,6em de largura.
+  return [...String(texto || '')].length * tamanho * 0.6;
 }
 function quebrarTextoPDF(texto, larguraMaxima, tamanho, negrito) {
   const paragrafos = String(texto ?? '').split(/\r?\n/);
@@ -865,7 +857,7 @@ function gerarPDFOrcamento(orc) {
     const topoLogo = ALTURA - (continuacao ? 13 : 18);
     retangulo(MARGEM, topoLogo, 52, 32, PRETO, AMARELO);
     texto('MRL', MARGEM, topoLogo - 7, { tamanho: 15, negrito: true, cor: BRANCO, alinhamento: 'center', largura: 52 });
-    texto('MRL Marques', MARGEM + 64, topoLogo - 1, { tamanho: continuacao ? 18 : 23, negrito: true, cor: BRANCO });
+    texto('MRL Marques', MARGEM + 64, topoLogo - 1, { tamanho: continuacao ? 17 : 21, negrito: true, cor: BRANCO });
     if (!continuacao) {
       texto('Sistemas e automações para pequenos negócios', MARGEM + 64, topoLogo - 29, { tamanho: 10.5, cor: [0.86, 0.84, 0.78] });
     }
@@ -903,7 +895,7 @@ function gerarPDFOrcamento(orc) {
   }
 
   novaPagina(false);
-  texto('ORÇAMENTO', MARGEM, y, { tamanho: 22, negrito: true, cor: TEXTO });
+  texto('ORÇAMENTO', MARGEM, y, { tamanho: 20, negrito: true, cor: TEXTO });
   texto(orc.numero, LARGURA - MARGEM - 210, y, {
     tamanho: 15, negrito: true, cor: AMARELO_ESCURO, alinhamento: 'right', largura: 210
   });
@@ -991,9 +983,9 @@ function gerarPDFOrcamento(orc) {
   const xTotais = LARGURA - MARGEM - 300;
   linhasTotais.forEach(([rotulo, valor, destaque], indice) => {
     if (destaque) linhaHorizontal(xTotais, y + 5, 300, AMARELO, 2);
-    texto(rotulo, xTotais, y, { tamanho: destaque ? 14 : 11.5, negrito: destaque });
+    texto(rotulo, xTotais, y, { tamanho: destaque ? 13 : 11, negrito: destaque });
     texto(valor, xTotais + 110, y, {
-      tamanho: destaque ? 15 : 11.5, negrito: destaque,
+      tamanho: destaque ? 14 : 11, negrito: destaque,
       cor: destaque ? AMARELO_ESCURO : TEXTO, alinhamento: 'right', largura: 190
     });
     y -= indice === linhasTotais.length - 1 ? 24 : 19;
@@ -1030,8 +1022,8 @@ function gerarPDFOrcamento(orc) {
   const idsPaginas = paginas.map((_, indice) => primeiroIdPagina + (indice * 2));
   objetos[1] = '<< /Type /Catalog /Pages 2 0 R >>';
   objetos[2] = `<< /Type /Pages /Kids [${idsPaginas.map((id) => `${id} 0 R`).join(' ')}] /Count ${paginas.length} >>`;
-  objetos[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
-  objetos[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objetos[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>';
+  objetos[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>';
   paginas.forEach((comandosPagina, indice) => {
     const idPagina = idsPaginas[indice];
     const conteudo = comandosPagina.join('\n');
@@ -1188,15 +1180,15 @@ function telaClientes() {
       <div class="bloco">
         <div class="linha1" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
           <div>
-            <div class="cliente" style="font-weight:800;font-size:17px">${esc(cli.nome)}</div>
-            <div class="meta" style="color:var(--suave);font-size:13px;line-height:1.6">
+            <div class="cliente" style="font-weight:700;font-size:16px;line-height:1.4;overflow-wrap:anywhere">${esc(cli.nome)}</div>
+            <div class="meta" style="color:var(--suave);font-size:12px;line-height:1.65;overflow-wrap:anywhere">
               ${esc(cli.empresa || '')}${cli.cidade ? ` · ${esc(cli.cidade)}` : ''}<br>
               WhatsApp ${esc(cli.whatsapp || '—')}${cli.email ? ` · ${esc(cli.email)}` : ''}
             </div>
           </div>
           <div style="text-align:right">
             <div style="color:var(--suave);font-size:12px">Total orçado</div>
-            <div style="font-weight:800;color:var(--amarelo2);font-size:18px">${moeda(totalOrcado)}</div>
+            <div style="font-weight:700;color:var(--amarelo2);font-size:17px;letter-spacing:-.02em">${moeda(totalOrcado)}</div>
             <div style="color:var(--suave);font-size:12px">Aprovado: ${moeda(totalAprovado)}</div>
           </div>
         </div>
