@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/entrada-mrl.jpg" alt="MRL Marques — núcleo hexagonal de conectores" width="340">
+  <img src="assets/entrada-hexagonal.jpg" alt="MRL Marques — núcleo hexagonal de conectores" width="340">
 </p>
 
 # 🧾 MRL Orçamentos — Orçamentos profissionais pelo WhatsApp

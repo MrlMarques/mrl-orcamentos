@@ -1,8 +1,12 @@
 // MRL Orçamentos — service worker da vitrine (cache versionado).
 // Ao publicar uma versão nova, suba o número do cache e o ?v= do app.js no index.html.
-const CACHE_NAME = 'mrl-orcamentos-v5';
-const ARQUIVOS = ['./', 'index.html', 'js/app.js?v=5', 'manifest.json', 'icon.svg',
-  'assets/entrada-mrl.webp', 'assets/entrada-mrl.jpg', 'assets/logo-circular.webp', 'assets/logo-circular.jpg',
+const CACHE_NAME = 'mrl-orcamentos-v6';
+const ARQUIVOS = ['./', 'index.html', 'js/app.js?v=6', 'manifest.json', 'icon.svg',
+  'assets/camada-hexagono.webp', 'assets/camada-conectores-esquerda.webp',
+  'assets/camada-conectores-direita.webp', 'assets/camada-antenas.webp',
+  'assets/camada-particulas.webp', 'assets/camada-logo.webp',
+  'assets/entrada-hexagonal.webp', 'assets/entrada-hexagonal.jpg',
+  'assets/logo-circular-sem-fundo.webp', 'assets/logo-circular-sem-fundo.png',
   'assets/icon-192.png', 'assets/icon-512.png'];
 
 self.addEventListener('install', (event) => {
