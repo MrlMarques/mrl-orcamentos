@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MRL Orçamentos — MRL Marques</title>
+<meta name="description" content="Crie orçamentos profissionais em minutos, envie pelo WhatsApp e acompanhe a aprovação do cliente. Demonstração com dados fictícios.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --preto:#0a0a0c; --preto2:#121216; --cartao:#17171d; --borda:#2a2a33;
+  --amarelo:#f5c518; --amarelo2:#ffd83d; --texto:#f4f1e8; --suave:#b9b4a6;
+  --verde:#25d366; --vermelho:#ff6b6b; --azul:#5ec8ff; --roxo:#c39bff; --laranja:#ffb35c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 12% 0%,rgba(245,197,24,.14),transparent 40%),
+    radial-gradient(circle at 90% 12%,rgba(245,197,24,.08),transparent 38%),
+    var(--preto);
+  color:var(--texto);min-height:100vh;padding-bottom:96px;
+}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px}
+a{color:var(--amarelo2)}
+.topo{
+  position:sticky;top:0;z-index:30;background:rgba(10,10,12,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--borda);padding:12px 16px;
+}
+.topo-interno{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo-marca{
+  width:42px;height:42px;border-radius:10px;background:#000;border:2px solid var(--amarelo);
+  display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px;letter-spacing:.5px;flex:none;
+}
+.logo-marca span{color:var(--amarelo)}
+.logo h1{font-size:18px;line-height:1.1}
+.logo h1 b{color:var(--amarelo)}
+.logo small{color:var(--suave);font-size:12px}
+.selo-demo{
+  background:rgba(245,197,24,.14);border:1px solid var(--amarelo);color:var(--amarelo2);
+  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;
+}
+.cta-whats{
+  background:var(--verde);color:#062b16;border:none;border-radius:999px;padding:10px 16px;
+  font-weight:800;font-size:14px;text-decoration:none;display:inline-block;
+}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.aba{
+  background:var(--cartao);border:1px solid var(--borda);color:var(--texto);
+  border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;
+}
+.aba.ativa{background:var(--amarelo);color:#171200;border-color:var(--amarelo)}
+.titulo-secao{font-size:24px;margin-bottom:4px}
+.titulo-secao b{color:var(--amarelo)}
+.subtitulo{color:var(--suave);margin-bottom:16px;font-size:15px;line-height:1.45}
+.grade-indicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.indicador{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px}
+.indicador .rotulo{color:var(--suave);font-size:13px;margin-bottom:6px}
+.indicador .valor{font-size:26px;font-weight:800;color:var(--amarelo2)}
+.indicador .detalhe{color:var(--suave);font-size:12px;margin-top:4px}
+.bloco{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px;margin-bottom:16px}
+.bloco h3{font-size:17px;margin-bottom:12px}
+.bloco h3 b{color:var(--amarelo)}
+.cartao-orc{
+  background:var(--preto2);border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:10px;
+}
+.cartao-orc .linha1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.cartao-orc .cliente{font-weight:800;font-size:16px}
+.cartao-orc .meta{color:var(--suave);font-size:13px;margin-top:2px;line-height:1.5}
+.cartao-orc .total{font-weight:800;color:var(--amarelo2);font-size:18px;white-space:nowrap}
+.status{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;border:1px solid}
+.st-rascunho{color:var(--suave);border-color:var(--suave)}
+.st-enviado{color:var(--azul);border-color:var(--azul)}
+.st-visualizado{color:var(--roxo);border-color:var(--roxo)}
+.st-aprovado{color:var(--verde);border-color:var(--verde)}
+.st-ajuste{color:var(--laranja);border-color:var(--laranja)}
+.st-recusado,.st-cancelado{color:var(--vermelho);border-color:var(--vermelho)}
+.st-vencido{color:#ff9d5c;border-color:#ff9d5c}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{
+  border:1px solid var(--borda);background:#1e1e26;color:var(--texto);border-radius:10px;
+  padding:9px 14px;font-size:14px;font-weight:700;
+}
+.btn:hover{border-color:var(--amarelo)}
+.btn-primario{background:var(--amarelo);color:#171200;border-color:var(--amarelo)}
+.btn-whats{background:var(--verde);color:#062b16;border-color:var(--verde)}
+.btn-perigo{color:var(--vermelho)}
+.btn-grande{padding:13px 20px;font-size:16px;border-radius:12px;width:100%}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filtros input,.filtros select{flex:1;min-width:160px}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:13px;font-weight:700;color:var(--suave);margin-bottom:6px}
+.campo input,.campo select,.campo textarea,.filtros input,.filtros select{
+  width:100%;background:#0f0f13;border:1px solid var(--borda);border-radius:10px;
+  color:var(--texto);padding:11px 12px;outline:none;
+}
+.campo input:focus,.campo select:focus,.campo textarea:focus,.filtros input:focus,.filtros select:focus{border-color:var(--amarelo)}
+.grade-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grade-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.item-linha{background:var(--preto2);border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:10px}
+.resumo-valores{background:#0f0f13;border:1px dashed var(--amarelo);border-radius:14px;padding:16px;margin:16px 0}
+.resumo-valores .linha{display:flex;justify-content:space-between;padding:5px 0;font-size:15px}
+.resumo-valores .linha.total{font-size:20px;font-weight:900;color:var(--amarelo2);border-top:1px solid var(--borda);margin-top:8px;padding-top:12px}
+.vazio{color:var(--suave);text-align:center;padding:26px 10px}
+.previa{background:#fffdf4;color:#221c10;border-radius:16px;padding:26px;max-width:760px;margin:0 auto}
+.previa .cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--amarelo);padding-bottom:14px;margin-bottom:16px}
+.previa .marca{font-size:24px;font-weight:900}
+.previa .marca b{color:#b8860b}
+.previa table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.previa th{text-align:left;background:#171200;color:var(--amarelo2);padding:9px}
+.previa td{padding:9px;border-bottom:1px solid #e8dfc8;vertical-align:top}
+.previa .num{text-align:right;white-space:nowrap}
+.previa .totais{margin-left:auto;max-width:320px}
+.previa .totais .linha{display:flex;justify-content:space-between;padding:4px 0}
+.previa .totais .total{font-weight:900;font-size:19px;border-top:2px solid var(--amarelo);margin-top:6px;padding-top:8px}
+.previa .condicoes{background:#faf3dc;border-radius:12px;padding:14px;margin-top:16px;font-size:14px;line-height:1.6}
+.historico{font-size:14px;color:var(--suave);line-height:1.7}
+.historico b{color:var(--texto)}
+.toast{
+  position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:60;
+  background:#1e1e26;border:1px solid var(--amarelo);color:var(--texto);border-radius:12px;
+  padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;
+}
+.toast.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
+.nav-inferior{display:none}
+.rodape{max-width:1100px;margin:10px auto 0;padding:16px;color:var(--suave);font-size:13px;text-align:center;line-height:1.6}
+#area-impressao{display:none}
+@media (max-width:700px){
+  body{padding-bottom:110px}
+  .abas{display:none}
+  .grade-2,.grade-3{grid-template-columns:1fr}
+  .previa{padding:18px}
+  .previa table{font-size:13px}
+  .nav-inferior{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(12,12,15,.96);backdrop-filter:blur(8px);border-top:1px solid var(--borda);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  }
+  .nav-inferior button{
+    flex:1;background:none;border:none;color:var(--suave);font-size:11px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:10px;
+  }
+  .nav-inferior button .ico{font-size:20px;line-height:1}
+  .nav-inferior button.ativa{color:var(--amarelo2)}
+  .toast{bottom:118px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .topo,main,.nav-inferior,.rodape,.toast{display:none !important}
+  #area-impressao{display:block}
+  #area-impressao .previa{max-width:none;border-radius:0;padding:10mm}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-interno">
+    <div class="logo">
+      <div class="logo-marca">MRL<span>◆</span></div>
+      <div>
+        <h1>MRL <b>Orçamentos</b></h1>
+        <small>Orçamentos profissionais pelo WhatsApp</small>
+      </div>
+    </div>
+    <span class="selo-demo">Demonstração — dados fictícios</span>
+    <a class="cta-whats" href="https://wa.me/5512991421077?text=Ol%C3%A1!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20MRL%20Or%C3%A7amentos%20e%20quero%20um%20sistema%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quer um assim? WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <nav class="abas" id="abas"></nav>
+  <section id="conteudo"></section>
+</main>
+
+<footer class="rodape">
+  MRL Orçamentos · Demonstração com dados fictícios isolados no seu navegador — nada aqui é enviado para servidor.<br>
+  Desenvolvido por <b>Murilo Marques (MRL Marques)</b> · WhatsApp (12) 99142-1077
+</footer>
+
+<nav class="nav-inferior" id="nav-inferior"></nav>
+<div class="toast" id="toast"></div>
+<div id="area-impressao"></div>
+
+<script src="js/app.js?v=1"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
